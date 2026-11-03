@@ -1,0 +1,164 @@
+[
+  {
+    "_id": "A101",
+    "title": "A1",
+    "course": "RS101",
+    "description": "Analyze the thermodynamics of a rocket combustion chamber and nozzle. Submit a short report covering chamber pressure, expansion ratio, and predicted specific impulse.",
+    "points": 100,
+    "due": "2024-05-13",
+    "available": "2024-05-06"
+  },
+  {
+    "_id": "A102",
+    "title": "A2",
+    "course": "RS101",
+    "description": "Compare solid, liquid, and hybrid rocket engine types. Discuss propellant choices, throttling, and typical mission applications.",
+    "points": 100,
+    "due": "2024-05-20",
+    "available": "2024-05-13"
+  },
+  {
+    "_id": "A103",
+    "title": "A3",
+    "course": "RS101",
+    "description": "Design a converging-diverging nozzle for a given chamber pressure and altitude. Include sketches, performance calculations, and a discussion of losses.",
+    "points": 100,
+    "due": "2024-05-27",
+    "available": "2024-05-20"
+  },
+  {
+    "_id": "A201",
+    "title": "A1",
+    "course": "RS102",
+    "description": "Calculate lift and drag for a given airfoil at several angles of attack. Plot the results and explain stall behavior.",
+    "points": 100,
+    "due": "2024-05-13",
+    "available": "2024-05-06"
+  },
+  {
+    "_id": "A202",
+    "title": "A2",
+    "course": "RS102",
+    "description": "Compare subsonic and supersonic flow over a wing. Identify shock waves, wave drag, and design implications.",
+    "points": 100,
+    "due": "2024-05-20",
+    "available": "2024-05-13"
+  },
+  {
+    "_id": "A203",
+    "title": "A3",
+    "course": "RS102",
+    "description": "Propose a thermal protection approach for a vehicle experiencing aerodynamic heating during re-entry. Justify material and geometry choices.",
+    "points": 100,
+    "due": "2024-05-27",
+    "available": "2024-05-20"
+  },
+  {
+    "_id": "A301",
+    "title": "A1",
+    "course": "RS103",
+    "description": "Select structural materials for a small spacecraft bus. Discuss mass, stiffness, thermal expansion, and radiation effects.",
+    "points": 100,
+    "due": "2024-05-13",
+    "available": "2024-05-06"
+  },
+  {
+    "_id": "A302",
+    "title": "A2",
+    "course": "RS103",
+    "description": "Plan a Hohmann transfer between two circular orbits. Compute delta-v, transfer time, and a simple mission timeline.",
+    "points": 100,
+    "due": "2024-05-20",
+    "available": "2024-05-13"
+  },
+  {
+    "_id": "A303",
+    "title": "A3",
+    "course": "RS103",
+    "description": "Integrate power, communication, and thermal subsystems for a CubeSat. Identify interfaces, constraints, and a basic mass/power budget.",
+    "points": 100,
+    "due": "2024-05-27",
+    "available": "2024-05-20"
+  },
+  {
+    "_id": "A204",
+    "title": "A4",
+    "course": "RS102",
+    "description": "Estimate lift and drag on a NACA 2412 airfoil at three angles of attack.",
+    "points": 100,
+    "due": "2024-06-03",
+    "available": "2024-05-27"
+  },
+  {
+    "_id": "CSA1",
+    "title": "A1 - ENV + HTML",
+    "course": "CS5610",
+    "description": "Submit a link to the landing page of your Web application running on Vercel.",
+    "points": 100,
+    "due": "2026-09-27",
+    "available": "2026-09-13"
+  },
+  {
+    "_id": "CSA2",
+    "title": "A2 - CSS + Tailwind",
+    "course": "CS5610",
+    "description": "Style Labs and Kambaz with CSS and Tailwind.",
+    "points": 100,
+    "due": "2026-10-11",
+    "available": "2026-09-27"
+  },
+  {
+    "_id": "CSA3",
+    "title": "A3 - JavaScript + React",
+    "course": "CS5610",
+    "description": "Drive Kambaz from JSON data.",
+    "points": 100,
+    "due": "2026-10-25",
+    "available": "2026-10-11"
+  },
+  {
+    "_id": "CSQ1",
+    "title": "Quiz 1",
+    "course": "CS5610",
+    "description": "Multiple choice with some small coding parts.",
+    "points": 100,
+    "due": "2026-09-27",
+    "available": "2026-09-20"
+  },
+  {
+    "_id": "CSA9",
+    "title": "A9 - Sample assignment",
+    "course": "CS5610",
+    "description": "Assistant-generated sample assignment.",
+    "points": 100,
+    "due": "2026-06-03",
+    "available": "2026-05-27"
+  },
+  {
+    "_id": "NLA1",
+    "title": "A1 - N-gram Language Model",
+    "course": "CS6120",
+    "description": "Build a smoothed n-gram language model and report perplexity on held-out text.",
+    "points": 100,
+    "due": "2026-09-30",
+    "available": "2026-09-16"
+  },
+  {
+    "_id": "NLA2",
+    "title": "A2 - Text Classification",
+    "course": "CS6120",
+    "description": "Train and compare a Naive Bayes classifier and a neural classifier on a sentiment dataset.",
+    "points": 100,
+    "due": "2026-10-28",
+    "available": "2026-10-14"
+  },
+  {
+    "_id": "NLA3",
+    "title": "A3 - Fine-tuning a Transformer",
+    "course": "CS6120",
+    "description": "Fine-tune a pretrained transformer for a downstream task and analyze its errors.",
+    "points": 100,
+    "due": "2026-11-25",
+    "available": "2026-11-11"
+  }
+]
