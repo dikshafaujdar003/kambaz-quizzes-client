@@ -22,4 +22,7 @@ import modules from "./modules.json";
 import assignments from "./assignments.json";
 import users from "./users.json";
 import enrollments from "./enrollments.json";
-export { courses, modules, assignments, users, enrollments };
+// Final project: quizzes QZ1-QZ2 for CS5610, QZ3 for RS101; questions QN1-QN4
+import quizzes from "./quizzes.json";
+import questions from "./questions.json";
+export { courses, modules, assignments, users, enrollments, quizzes, questions };

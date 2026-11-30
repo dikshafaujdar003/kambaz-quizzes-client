@@ -8,6 +8,8 @@ import { useAccountContext } from "../AccountContext";
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  // Final project: user picks their role at signup
+  const [role, setRole] = useState<"STUDENT" | "FACULTY">("STUDENT");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
@@ -20,7 +22,7 @@ export default function Signup() {
       firstName: "",
       lastName: "",
       email: "",
-      role: "STUDENT",
+      role,
       loginId: "",
       section: "",
       lastActivity: "",
@@ -48,6 +50,15 @@ export default function Signup() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
+      <select
+        id="wd-role"
+        className={input}
+        value={role}
+        onChange={(e) => setRole(e.target.value as "STUDENT" | "FACULTY")}
+      >
+        <option value="STUDENT">Student</option>
+        <option value="FACULTY">Faculty</option>
+      </select>
       <button
         type="button"
         onClick={signup}
