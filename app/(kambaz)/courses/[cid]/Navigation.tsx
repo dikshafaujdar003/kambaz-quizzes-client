@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import "@/app/labs/lab2/tailwind/utilities.css";
 import "../../kambaz.css";
 
-// On my own: all course links come from LINKS
 const LINKS = [
   { segment: "home", id: "wd-course-home-link", label: "Home" },
   { segment: "modules", id: "wd-course-modules-link", label: "Modules" },
@@ -14,7 +13,6 @@ const LINKS = [
   { segment: "quizzes", id: "wd-course-quizzes-link", label: "Quizzes" },
   { segment: "grades", id: "wd-course-grades-link", label: "Grades" },
   { segment: "people/table", id: "wd-course-people-link", label: "People" },
-  // With AI
   { segment: "announcements", id: "wd-course-announcements-link", label: "Announcements" },
 ] as const;
 

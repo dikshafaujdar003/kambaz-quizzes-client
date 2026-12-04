@@ -1,8 +1,7 @@
 "use client";
 
-// OWNER: Person B
 import { create } from "zustand";
-import questionsJson from "../database/questions.json";
+import { apiRequest } from "../api";
 
 export type QuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "FILL_IN_BLANK";
 
@@ -10,20 +9,20 @@ export type Choice = { _id: string; text: string; correct: boolean };
 
 export type Question = {
   _id: string;
-  quiz: string; // _id of the quiz this question belongs to
+  quiz: string;
   type: QuestionType;
   title: string;
   points: number;
-  question: string; // question text (swap the textarea for a WYSIWYG editor later)
-  choices: Choice[]; // MULTIPLE_CHOICE only
-  correctTrueFalse: boolean; // TRUE_FALSE only
-  possibleAnswers: string[]; // FILL_IN_BLANK only (compare case-insensitively)
+  question: string;
+  choices: Choice[];
+  correctTrueFalse: boolean;
+  possibleAnswers: string[];
 };
 
 export const newQuestion = (quizId: string): Question => ({
   _id: crypto.randomUUID(),
   quiz: quizId,
-  type: "MULTIPLE_CHOICE", // default type per the requirements
+  type: "MULTIPLE_CHOICE",
   title: "New Question",
   points: 1,
   question: "",
@@ -37,26 +36,48 @@ export const newQuestion = (quizId: string): Question => ({
 
 type QuestionsStore = {
   questions: Question[];
-  addQuestion: (question: Question) => void;
-  updateQuestion: (question: Question) => void;
-  deleteQuestion: (questionId: string) => void;
+  loadQuestions: (questions: Question[]) => void;
+  addQuestion: (question: Question) => Promise<Question>;
+  updateQuestion: (question: Question) => Promise<Question>;
+  deleteQuestion: (questionId: string) => Promise<void>;
+  deleteQuestionsForQuiz: (quizId: string) => void;
 };
 
 export const useQuestionsStore = create<QuestionsStore>((set) => ({
-  questions: questionsJson as Question[],
-  addQuestion: (question) =>
-    set((state) => ({ questions: [...state.questions, question] })),
-  updateQuestion: (question) =>
+  questions: [],
+  loadQuestions: (questions) => set({ questions }),
+  addQuestion: async (question) => {
+    const saved = await apiRequest<Question>(
+      `/api/quizzes/${question.quiz}/questions`,
+      { method: "POST", body: JSON.stringify(question) },
+    );
+    set((state) => ({ questions: [...state.questions, saved] }));
+    return saved;
+  },
+  updateQuestion: async (question) => {
+    const saved = await apiRequest<Question>(`/api/questions/${question._id}`, {
+      method: "PUT",
+      body: JSON.stringify(question),
+    });
     set((state) => ({
-      questions: state.questions.map((q) => (q._id === question._id ? question : q)),
-    })),
-  deleteQuestion: (questionId) =>
+      questions: state.questions.map((current) =>
+        current._id === saved._id ? saved : current,
+      ),
+    }));
+    return saved;
+  },
+  deleteQuestion: async (questionId) => {
+    await apiRequest<void>(`/api/questions/${questionId}`, { method: "DELETE" });
     set((state) => ({
-      questions: state.questions.filter((q) => q._id !== questionId),
+      questions: state.questions.filter((question) => question._id !== questionId),
+    }));
+  },
+  deleteQuestionsForQuiz: (quizId) =>
+    set((state) => ({
+      questions: state.questions.filter((q) => q.quiz !== quizId),
     })),
 }));
 
-// Quiz points = sum of its questions' points (used on A's and B's screens).
 export const quizPoints = (questions: Question[], quizId: string) =>
   questions
     .filter((q) => q.quiz === quizId)

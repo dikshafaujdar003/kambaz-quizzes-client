@@ -8,7 +8,6 @@ export default function Breadcrumb({
 }) {
   const pathname = usePathname() ?? "";
   const section = pathname.split("/").pop() ?? "";
-  // With AI: the People screen ends in /people/table
   const label =
     section === "table"
       ? "People"

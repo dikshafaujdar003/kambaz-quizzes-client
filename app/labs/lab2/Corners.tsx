@@ -20,7 +20,6 @@ export default function Corners() {
       >
         Only the left corners are rounded
       </p>
-      {/* On my own 2.1.11 */}
       <p
         id="wd-your-corners"
         className="wd-your-rounded wd-border-thin wd-border-blue wd-border-solid wd-padding-fat"

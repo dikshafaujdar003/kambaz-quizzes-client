@@ -4,7 +4,6 @@ function lengthOf(value: unknown): number {
   return 0;
 }
 export default function AnyVsUnknown() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const anything: any = "hello";
   const parsed: unknown = JSON.parse('{"name": "Alice"}');
   const name =

@@ -7,20 +7,20 @@ import {
   FaInbox,
   FaFlask,
   FaClockRotateLeft,
+  FaUsers,
 } from "react-icons/fa6";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "@/app/labs/lab2/tailwind/utilities.css";
 
-// On my own: every sidebar item after Account comes from LINKS
 const LINKS = [
   { label: "Dashboard", path: "/dashboard", icon: AiOutlineDashboard },
   { label: "Courses", path: "/dashboard", icon: FaBookOpen },
   { label: "Calendar", path: "/calendar", icon: FaRegCalendar },
   { label: "Inbox", path: "/inbox", icon: FaInbox },
   { label: "Labs", path: "/labs", icon: FaFlask },
-  // With AI
   { label: "History", path: "/history", icon: FaClockRotateLeft },
+  { label: "Team", path: "/team", icon: FaUsers },
 ] as const;
 
 export default function KambazNavigation() {

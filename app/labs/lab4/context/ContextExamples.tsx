@@ -18,7 +18,6 @@ export default function ContextExamples() {
         <ContextCounterRead />
         <ContextCounterWrite />
       </CounterProvider>
-      {/* On my own (the With AI prompt asks for this same list, so it is not repeated) */}
       <TodosProvider>
         <ReactContextTodoList />
       </TodosProvider>

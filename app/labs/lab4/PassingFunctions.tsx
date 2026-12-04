@@ -20,7 +20,6 @@ export default function PassingFunctions({
       >
         Invoke the Function
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={sayMyName}
@@ -29,7 +28,6 @@ export default function PassingFunctions({
       >
         Say My Name
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={theOtherFunction}

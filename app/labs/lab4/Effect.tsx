@@ -8,7 +8,6 @@ export default function Effect() {
 
   useEffect(() => {
     document.title = `${name} — clicked ${count}`;
-    // On my own (the With AI prompt asks for this same log, so it is not repeated)
     console.log(name, count);
   }, [name, count]);
 

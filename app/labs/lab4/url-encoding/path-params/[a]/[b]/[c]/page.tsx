@@ -2,7 +2,6 @@
 
 import { useParams } from "next/navigation";
 
-// On my own
 export default function PathCalculatorAbc() {
   const params = useParams();
   const aRaw = params.a as string;

@@ -8,9 +8,7 @@ export default function SimpleArrays() {
     <li key={1}>Buy milk</li>,
     <li key={2}>Feed the pets</li>,
   ];
-  // On my own
   htmlArray1.push(<li key={3}>Finish Lab 3</li>);
-  // With AI
   htmlArray1.push(<li key={4}>Call the dentist</li>);
   let variableArray1 = [
     functionScoped,

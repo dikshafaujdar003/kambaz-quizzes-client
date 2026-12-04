@@ -23,7 +23,6 @@ export default function Counter() {
       >
         Down
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={() => setCount(7)}
@@ -32,7 +31,6 @@ export default function Counter() {
       >
         Reset
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={() => setCount(7)}

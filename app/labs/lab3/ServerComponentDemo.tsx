@@ -4,9 +4,7 @@ export default function ServerComponentDemo() {
   const platform = process.platform;
   const nodeVersion = process.version;
   const serverRenderTime = new Date().toLocaleTimeString();
-  // On my own
   const arch = process.arch;
-  // With AI
   const pid = process.pid;
   const lab3Dir = path.join(process.cwd(), "app/labs/lab3");
   let files: string[] = [];

@@ -1,8 +1,6 @@
 export default function Destructing() {
-  // With AI: city
   const person = { name: "John", age: 25, city: "Boston" };
   const { name, age, city } = person;
-  // On my own: "four"
   const numbers = ["one", "two", "three", "four"];
   const [first, second, third, fourth] = numbers;
   return (
@@ -12,14 +10,12 @@ export default function Destructing() {
       const &#123; name, age &#125; = &#123; name: &quot;John&quot;, age: 25 &#125; <br /> <br />
       name = {name}     <br />
       age = {age}       <br />
-      {/* With AI */}
       city = {city}
       <h3>Array Destructing</h3>
       const [first, second, third] = [&quot;one&quot;,&quot;two&quot;,&quot;three&quot;] <br /> <br />
       first = {first}   <br />
       second = {second} <br />
       third = {third}   <br />
-      {/* On my own */}
       fourth = {fourth}
       <hr />
     </div>

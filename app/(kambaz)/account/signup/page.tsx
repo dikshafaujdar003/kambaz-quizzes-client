@@ -3,38 +3,54 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { apiRequest } from "../../api";
 import { useAccountContext } from "../AccountContext";
 
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  // Final project: user picks their role at signup
+  const [error, setError] = useState("");
   const [role, setRole] = useState<"STUDENT" | "FACULTY">("STUDENT");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
-  const signup = () => {
-    if (!username || !password) return;
-    setCurrentUser({
-      _id: crypto.randomUUID(),
-      username,
-      password,
-      firstName: "",
-      lastName: "",
-      email: "",
-      role,
-      loginId: "",
-      section: "",
-      lastActivity: "",
-      totalActivity: "",
-    });
-    router.push("/account/profile");
+  const signup = async () => {
+    if (!username.trim() || !password) {
+      setError("Enter a username and password.");
+      return;
+    }
+    try {
+      const user = await apiRequest<{
+        _id: string;
+        username: string;
+        firstName: string;
+        lastName: string;
+        email: string;
+        role: "STUDENT" | "FACULTY";
+        loginId: string;
+        section: string;
+        lastActivity: string;
+        totalActivity: string;
+      }>("/api/auth/signup", {
+        method: "POST",
+        body: JSON.stringify({ username: username.trim(), password, role }),
+      });
+      setCurrentUser({ ...user, password: "" });
+      router.push("/account/profile");
+    } catch (signupError) {
+      setError(
+        signupError instanceof Error
+          ? signupError.message
+          : "Unable to create your account.",
+      );
+    }
   };
 
   const input = "mb-2 w-full rounded border border-neutral-300 px-3 py-2";
   return (
     <div id="wd-signup-screen" className="max-w-sm">
       <h1 className="mb-3 text-2xl font-semibold">Sign up</h1>
+      {error && <p role="alert" className="mb-2 text-sm text-red-700">{error}</p>}
       <input
         id="wd-username"
         placeholder="username"

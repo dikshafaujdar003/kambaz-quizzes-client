@@ -3,11 +3,9 @@
 const hello = () => {
   alert("Hello World!");
 };
-// On my own
 const greetMe = () => {
   alert("Hi, I'm Diksha Faujdar!");
 };
-// With AI
 const goodbye = () => {
   alert("Goodbye World!");
 };
@@ -24,7 +22,6 @@ export default function ClickEvent() {
       >
         Click Hello
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={greetMe}
@@ -33,7 +30,6 @@ export default function ClickEvent() {
       >
         Greet Diksha
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={goodbye}

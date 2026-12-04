@@ -7,7 +7,6 @@ import Link from "next/link";
 export default function UrlEncoding() {
   const [a, setA] = useState("5");
   const [b, setB] = useState("10");
-  // On my own (the With AI prompt adds this same c field, so it is not repeated)
   const [c, setC] = useState("2");
   const router = useRouter();
   const baseUrl = "/labs/lab4/url-encoding";
@@ -47,7 +46,6 @@ export default function UrlEncoding() {
         className="mb-3 block w-full rounded border border-neutral-300 px-3 py-1.5"
         id="wd-url-b"
       />
-      {/* On my own */}
       <input
         type="number"
         value={c}
@@ -87,7 +85,6 @@ export default function UrlEncoding() {
       >
         {a} + {b} → Path Params (Link)
       </Link>
-      {/* On my own */}
       <Link
         href={`${baseUrl}/query-params?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}&c=${encodeURIComponent(c)}`}
         className="mb-2 block w-full rounded bg-purple-600 px-3 py-1.5 text-center text-sm font-medium text-white no-underline"

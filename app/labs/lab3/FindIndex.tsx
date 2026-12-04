@@ -8,9 +8,7 @@ export default function FindIndex() {
       <h4>Find Index Function</h4>
       fourIndex = {fourIndex} <br />
       string3Index = {string3Index} <br />
-      {/* With AI */}
       sixIndex = {numberArray1.findIndex((a) => a === 6)} <br />
-      {/* On my own */}
       threeIndex = {numberArray1.findIndex((a) => a === 3)}
       <hr />
     </div>

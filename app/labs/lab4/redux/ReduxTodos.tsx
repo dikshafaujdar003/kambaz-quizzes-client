@@ -5,7 +5,6 @@ import type { ReduxTodo } from "./todosReducer";
 import ReduxTodoForm from "./ReduxTodoForm";
 import ReduxTodoItem from "./ReduxTodoItem";
 
-// On my own: split into ReduxTodoForm and ReduxTodoItem
 export default function ReduxTodos() {
   const { todos } = useSelector((state: RootState) => state.todosReducer);
   const [title, setTitle] = useState("Learn Mongo");

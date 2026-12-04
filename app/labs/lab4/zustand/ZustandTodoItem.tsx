@@ -3,7 +3,6 @@ import { useTodoStore, type Todo } from "./todoStore";
 export default function ZustandTodoItem({ todo }: { todo: Todo }) {
   const setTodo = useTodoStore((state) => state.setTodo);
   const deleteTodo = useTodoStore((state) => state.deleteTodo);
-  // On my own
   const toggleDone = useTodoStore((state) => state.toggleDone);
   return (
     <li

@@ -1,6 +1,5 @@
 "use client";
 
-// OWNER: Person A — Quiz Editor, Details tab (the Questions tab is Person B's component)
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { FaBan, FaCheckCircle } from "react-icons/fa";
@@ -23,24 +22,78 @@ export default function QuizEditor() {
   const questions = useQuestionsStore((s) => s.questions);
   const [tab, setTab] = useState<"details" | "questions">("details");
   const [quiz, setQuiz] = useState<Quiz | undefined>(existing);
+  const [error, setError] = useState("");
 
   if (!quiz) return <p>Quiz not found.</p>;
 
   const set = <K extends keyof Quiz>(key: K, value: Quiz[K]) => setQuiz({ ...quiz, [key]: value });
   const listUrl = `/courses/${courseId}/quizzes`;
-  const save = () => {
-    updateQuiz(quiz);
-    router.push(`${listUrl}/${quizId}`);
+  const validate = (publishing = false) => {
+    if (!quiz.title.trim()) {
+      setError("Enter a quiz title.");
+      return false;
+    }
+    if (!Number.isInteger(quiz.timeLimit) || quiz.timeLimit < 1) {
+      setError("Time limit must be at least one minute.");
+      return false;
+    }
+    if (
+      quiz.multipleAttempts &&
+      (!Number.isInteger(quiz.howManyAttempts) || quiz.howManyAttempts < 1)
+    ) {
+      setError("The number of attempts must be at least one.");
+      return false;
+    }
+    if (
+      quiz.availableDate &&
+      quiz.untilDate &&
+      new Date(quiz.availableDate) > new Date(quiz.untilDate)
+    ) {
+      setError("The available-until date must be after the available-from date.");
+      return false;
+    }
+    if (
+      quiz.dueDate &&
+      quiz.availableDate &&
+      new Date(quiz.dueDate) < new Date(quiz.availableDate)
+    ) {
+      setError("The due date cannot be before the available-from date.");
+      return false;
+    }
+    if (publishing && !questions.some((question) => question.quiz === quizId)) {
+      setError("Add at least one question before publishing this quiz.");
+      return false;
+    }
+    setError("");
+    return true;
   };
-  const saveAndPublish = () => {
-    updateQuiz({ ...quiz, published: true });
-    router.push(listUrl);
+  const save = async () => {
+    if (!validate()) return;
+    try {
+      await updateQuiz({ ...quiz, title: quiz.title.trim() });
+      router.push(`${listUrl}/${quizId}`);
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "Unable to save quiz.");
+    }
+  };
+  const saveAndPublish = async () => {
+    if (!validate(true)) return;
+    try {
+      await updateQuiz({ ...quiz, title: quiz.title.trim(), published: true });
+      router.push(listUrl);
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "Unable to publish quiz.");
+    }
   };
   const cancel = () => router.push(listUrl);
 
-  type BoolKey = {
-    [K in keyof Quiz]: Quiz[K] extends boolean ? K : never;
-  }[keyof Quiz];
+  type BoolKey =
+    | "shuffleAnswers"
+    | "multipleAttempts"
+    | "oneQuestionAtATime"
+    | "webcamRequired"
+    | "lockQuestionsAfterAnswering"
+    | "published";
   const checkbox = (key: BoolKey, label: string) => (
     <label className="flex items-center gap-2">
       <input type="checkbox" checked={quiz[key]} onChange={(e) => set(key, e.target.checked)} />
@@ -86,7 +139,6 @@ export default function QuizEditor() {
 
           <label className="flex flex-col gap-1">
             Quiz Instructions:
-            {/* TODO (Person A): swap for a WYSIWYG editor (e.g. react-quill-new or TipTap) */}
             <textarea id="wd-quiz-description" rows={5} className={input} value={quiz.description} onChange={(e) => set("description", e.target.value)} />
           </label>
 
@@ -158,6 +210,7 @@ export default function QuizEditor() {
           </div>
 
           <hr />
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <div className="flex justify-end gap-2">
             <button type="button" id="wd-quiz-cancel" onClick={cancel} className="rounded border border-neutral-300 px-4 py-2 text-sm">
               Cancel

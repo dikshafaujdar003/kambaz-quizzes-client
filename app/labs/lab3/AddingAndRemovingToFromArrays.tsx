@@ -8,9 +8,7 @@ export default function AddingAndRemovingToFromArrays() {
   numberArray1.push(6);
   stringArray1.push("string3");
   todoArray.push(<li key={3}>Walk the dogs</li>);
-  // With AI
   todoArray.push(<li key={4}>Buy stamps</li>);
-  // On my own
   todoArray.push(<li key={5}>Water the plants</li>);
   todoArray.splice(0, 1);
   numberArray1.splice(2, 1);

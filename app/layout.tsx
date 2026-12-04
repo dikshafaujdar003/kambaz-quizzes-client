@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Diksha Faujdar - CS5610 Web Development",
+  title: "Kambaz Quizzes | CS 5610 Final Project",
   description:
-    "Diksha Faujdar's webdev-client: Full Stack Next.js labs and Kambaz prototype for CS5610.",
+    "Create, preview, and take course quizzes in the Kambaz learning management system.",
 };
 
 export default function RootLayout({

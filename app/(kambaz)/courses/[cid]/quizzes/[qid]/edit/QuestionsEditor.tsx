@@ -1,6 +1,5 @@
 "use client";
 
-// OWNER: Person B — Questions tab of the Quiz Editor
 import { useState } from "react";
 import { FaPlus, FaTrash } from "react-icons/fa";
 import {
@@ -16,13 +15,12 @@ export default function QuestionsEditor({ quizId }: { quizId: string }) {
   const addQuestion = useQuestionsStore((s) => s.addQuestion);
   const updateQuestion = useQuestionsStore((s) => s.updateQuestion);
   const deleteQuestion = useQuestionsStore((s) => s.deleteQuestion);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [draft, setDraft] = useState<Question | null>(null);
+  const [listError, setListError] = useState("");
   const quizQuestions = questions.filter((q) => q.quiz === quizId);
 
   const addNew = () => {
-    const q = newQuestion(quizId);
-    addQuestion(q);
-    setEditingId(q._id); // new questions open in edit mode
+    setDraft(newQuestion(quizId));
   };
 
   return (
@@ -35,6 +33,7 @@ export default function QuestionsEditor({ quizId }: { quizId: string }) {
           type="button"
           id="wd-new-question"
           onClick={addNew}
+          disabled={draft !== null}
           className="inline-flex items-center gap-1 rounded border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm"
         >
           <FaPlus /> New Question
@@ -44,16 +43,17 @@ export default function QuestionsEditor({ quizId }: { quizId: string }) {
       {quizQuestions.length === 0 && (
         <p className="text-neutral-500">No questions yet. Click + New Question.</p>
       )}
+      {listError && <p role="alert" className="mb-3 text-sm text-red-700">{listError}</p>}
 
       {quizQuestions.map((q, i) =>
-        editingId === q._id ? (
+        draft?._id === q._id ? (
           <QuestionForm
             key={q._id}
             question={q}
-            onCancel={() => setEditingId(null)}
-            onSave={(updated) => {
-              updateQuestion(updated);
-              setEditingId(null);
+            onCancel={() => setDraft(null)}
+            onSave={async (updated) => {
+              await updateQuestion(updated);
+              setDraft(null);
             }}
           />
         ) : (
@@ -69,16 +69,43 @@ export default function QuestionsEditor({ quizId }: { quizId: string }) {
                 {q.question || <i className="text-neutral-400">No question text</i>}
               </p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setEditingId(q._id)} className="rounded border px-3 py-1 text-sm">
+                <button
+                  type="button"
+                  disabled={draft !== null}
+                  onClick={() => setDraft(q)}
+                  className="rounded border px-3 py-1 text-sm"
+                >
                   Edit
                 </button>
-                <button type="button" onClick={() => deleteQuestion(q._id)} className="rounded border px-3 py-1 text-sm text-red-600">
+                <button
+                  type="button"
+                  disabled={draft !== null}
+                  onClick={() => {
+                    void deleteQuestion(q._id).catch((error: unknown) =>
+                      setListError(
+                        error instanceof Error ? error.message : "Unable to delete question.",
+                      ),
+                    );
+                  }}
+                  className="rounded border px-3 py-1 text-sm text-red-600"
+                >
                   Delete
                 </button>
               </div>
             </div>
           </div>
         ),
+      )}
+      {draft && !quizQuestions.some((question) => question._id === draft._id) && (
+        <QuestionForm
+          key={draft._id}
+          question={draft}
+          onCancel={() => setDraft(null)}
+          onSave={async (updated) => {
+            await addQuestion(updated);
+            setDraft(null);
+          }}
+        />
       )}
     </div>
   );
@@ -90,10 +117,11 @@ function QuestionForm({
   onCancel,
 }: {
   question: Question;
-  onSave: (q: Question) => void;
+  onSave: (q: Question) => Promise<void>;
   onCancel: () => void;
 }) {
   const [q, setQ] = useState<Question>(question);
+  const [error, setError] = useState("");
   const set = <K extends keyof Question>(k: K, v: Question[K]) => setQ({ ...q, [k]: v });
   const input = "rounded border border-neutral-300 px-2 py-1";
 
@@ -114,7 +142,6 @@ function QuestionForm({
 
       <label className="flex flex-col gap-1">
         <b>Question:</b>
-        {/* TODO (Person B): swap for a WYSIWYG editor */}
         <textarea rows={4} className={input} value={q.question} onChange={(e) => set("question", e.target.value)} />
       </label>
 
@@ -155,10 +182,22 @@ function QuestionForm({
       {q.type === "TRUE_FALSE" && (
         <div className="flex flex-col gap-1">
           <label className="flex items-center gap-2">
-            <input type="radio" checked={q.correctTrueFalse} onChange={() => set("correctTrueFalse", true)} /> True
+            <input
+              type="radio"
+              name={`answer-${q._id}`}
+              checked={q.correctTrueFalse}
+              onChange={() => set("correctTrueFalse", true)}
+            />{" "}
+            True
           </label>
           <label className="flex items-center gap-2">
-            <input type="radio" checked={!q.correctTrueFalse} onChange={() => set("correctTrueFalse", false)} /> False
+            <input
+              type="radio"
+              name={`answer-${q._id}`}
+              checked={!q.correctTrueFalse}
+              onChange={() => set("correctTrueFalse", false)}
+            />{" "}
+            False
           </label>
         </div>
       )}
@@ -185,10 +224,48 @@ function QuestionForm({
       )}
 
       <div className="flex gap-2 border-t pt-3">
+        {error && <p role="alert" className="mr-auto text-sm text-red-700">{error}</p>}
         <button type="button" onClick={onCancel} className="rounded border border-neutral-300 px-4 py-1 text-sm">
           Cancel
         </button>
-        <button type="button" onClick={() => onSave(q)} className="rounded bg-red-600 px-4 py-1 text-sm font-medium text-white">
+        <button
+          type="button"
+          onClick={() => {
+            if (!q.title.trim() || !q.question.trim()) {
+              setError("Enter a question title and question.");
+              return;
+            }
+            if (!Number.isFinite(q.points) || q.points <= 0) {
+              setError("Points must be greater than zero.");
+              return;
+            }
+            if (
+              q.type === "MULTIPLE_CHOICE" &&
+              (q.choices.length < 2 ||
+                q.choices.some((choice) => !choice.text.trim()) ||
+                q.choices.filter((choice) => choice.correct).length !== 1)
+            ) {
+              setError("Add at least two answers, fill them in, and select exactly one correct answer.");
+              return;
+            }
+            if (
+              q.type === "FILL_IN_BLANK" &&
+              !q.possibleAnswers.some((answer) => answer.trim())
+            ) {
+              setError("Add at least one accepted answer.");
+              return;
+            }
+            void onSave({ ...q, title: q.title.trim(), question: q.question.trim() })
+              .catch((saveError: unknown) =>
+                setError(
+                  saveError instanceof Error
+                    ? saveError.message
+                    : "Unable to save question.",
+                ),
+              );
+          }}
+          className="rounded bg-red-600 px-4 py-1 text-sm font-medium text-white"
+        >
           Update Question
         </button>
       </div>

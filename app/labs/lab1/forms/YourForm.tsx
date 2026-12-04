@@ -8,7 +8,6 @@ export default function YourForm() {
           event.preventDefault();
         }}
       >
-        {/* Text fields */}
         <label htmlFor="wd-your-form-first-name">First name:</label>
         <input
           type="text"
@@ -31,7 +30,6 @@ export default function YourForm() {
         />
         <br />
 
-        {/* Textarea */}
         <label htmlFor="wd-your-form-bio">Why I am taking this course:</label>
         <br />
         <textarea
@@ -42,7 +40,6 @@ export default function YourForm() {
         />
         <br />
 
-        {/* Radio buttons - class standing */}
         <label>Class standing:</label>
         <br />
         <input
@@ -82,7 +79,6 @@ export default function YourForm() {
         <label htmlFor="wd-your-form-standing-graduate">Graduate</label>
         <br />
 
-        {/* Radio buttons - enrollment status */}
         <label>Enrollment status:</label>
         <br />
         <input
@@ -101,7 +97,6 @@ export default function YourForm() {
         <label htmlFor="wd-your-form-enrollment-parttime">Part-time</label>
         <br />
 
-        {/* Checkboxes */}
         <label>Interests:</label>
         <br />
         <input
@@ -129,7 +124,6 @@ export default function YourForm() {
         <label htmlFor="wd-your-form-interest-node">Node.js / APIs</label>
         <br />
 
-        {/* Dropdown - single select */}
         <label htmlFor="wd-your-form-major">Major:</label>
         <br />
         <select id="wd-your-form-major" defaultValue="CS">
@@ -140,7 +134,6 @@ export default function YourForm() {
         </select>
         <br />
 
-        {/* Dropdown - multiple select */}
         <label htmlFor="wd-your-form-topics">
           Topics I want to deepen this term:
         </label>
@@ -158,7 +151,6 @@ export default function YourForm() {
         </select>
         <br />
 
-        {/* Typed fields */}
         <label htmlFor="wd-your-form-email">School email:</label>
         <input
           type="email"
@@ -194,7 +186,6 @@ export default function YourForm() {
         />
         <br />
 
-        {/* Buttons */}
         <button id="wd-your-form-save" type="submit">
           Save
         </button>
