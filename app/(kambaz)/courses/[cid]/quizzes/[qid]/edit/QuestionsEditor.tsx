@@ -9,6 +9,7 @@ import {
   type Question,
   type QuestionType,
 } from "../../../../../store/questionsStore";
+import { RichTextEditor, RichTextView, isBlankRichText } from "../../RichText";
 
 export default function QuestionsEditor({ quizId }: { quizId: string }) {
   const questions = useQuestionsStore((s) => s.questions);
@@ -65,9 +66,13 @@ export default function QuestionsEditor({ quizId }: { quizId: string }) {
               <span>{q.points} pts</span>
             </div>
             <div className="p-3">
-              <p className="mb-2">
-                {q.question || <i className="text-neutral-400">No question text</i>}
-              </p>
+              <div className="mb-2">
+                {isBlankRichText(q.question) ? (
+                  <i className="text-neutral-400">No question text</i>
+                ) : (
+                  <RichTextView html={q.question} />
+                )}
+              </div>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -140,10 +145,10 @@ function QuestionForm({
         </label>
       </div>
 
-      <label className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1">
         <b>Question:</b>
-        <textarea rows={4} className={input} value={q.question} onChange={(e) => set("question", e.target.value)} />
-      </label>
+        <RichTextEditor id="wd-question-text" value={q.question} onChange={(value) => set("question", value)} />
+      </div>
 
       <b>Answers:</b>
 
@@ -231,7 +236,7 @@ function QuestionForm({
         <button
           type="button"
           onClick={() => {
-            if (!q.title.trim() || !q.question.trim()) {
+            if (!q.title.trim() || isBlankRichText(q.question)) {
               setError("Enter a question title and question.");
               return;
             }
