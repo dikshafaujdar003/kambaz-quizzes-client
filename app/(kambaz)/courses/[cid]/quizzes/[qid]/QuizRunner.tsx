@@ -9,6 +9,7 @@ import {
   useQuestionsStore,
   type Question,
 } from "../../../../store/questionsStore";
+import { RichTextView } from "../RichText";
 import {
   type AttemptQuestionResult,
   useQuizAttemptsStore,
@@ -303,7 +304,7 @@ export default function QuizRunner({ mode }: { mode: Mode }) {
           </h3>
           <span className="text-sm text-neutral-600">{question.points} pts</span>
         </div>
-        <p className="mb-3 whitespace-pre-wrap">{question.question}</p>
+        <RichTextView html={question.question} className="mb-3" />
         {question.type === "MULTIPLE_CHOICE" && (
           <div className="flex flex-col gap-1">
             {(answerOrder[question._id] ?? question.choices.map((choice) => choice._id))
