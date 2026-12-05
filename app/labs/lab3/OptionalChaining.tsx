@@ -17,9 +17,7 @@ export default function OptionalChaining() {
       <h4>Optional Chaining</h4>
       house.address?.city = {house.address?.city} <br />
       missing?.prop ?? &quot;n/a&quot; = {missing?.prop ?? "n/a"} <br />
-      {/* On my own */}
       house.garage?.cars ?? 0 = {house.garage?.cars ?? 0} <br />
-      {/* With AI */}
       house.address?.zip ?? &quot;unknown&quot; = {house.address?.zip ?? "unknown"}
       <hr />
     </div>

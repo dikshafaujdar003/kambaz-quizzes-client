@@ -24,7 +24,6 @@ export default function ChildStateComponent({
       >
         Decrement
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={() => setCounter(123)}
@@ -33,7 +32,6 @@ export default function ChildStateComponent({
       >
         Reset
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={() => setCounter(123)}

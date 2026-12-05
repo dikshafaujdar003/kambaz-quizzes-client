@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { useCoursesStore, type Course } from "../store/coursesStore";
 
 export default function CourseCard({
@@ -14,11 +15,25 @@ export default function CourseCard({
   onToggleEnrollment?: () => void;
 }) {
   const deleteCourse = useCoursesStore((state) => state.deleteCourse);
+  const [error, setError] = useState("");
+  const removeCourse = async () => {
+    try {
+      await deleteCourse(course._id);
+      setError("");
+    } catch (deleteError) {
+      setError(
+        deleteError instanceof Error
+          ? deleteError.message
+          : "Unable to delete course.",
+      );
+    }
+  };
   return (
     <div
       className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
       id={`wd-dashboard-course-${course._id}`}
     >
+    {error && <p role="alert" className="px-3 pt-2 text-sm text-red-700">{error}</p>}
       <Link
         href={`/courses/${course._id}/home`}
         className="wd-dashboard-course-link block text-neutral-900 no-underline"
@@ -60,12 +75,11 @@ export default function CourseCard({
             className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
             onClick={(event) => {
               event.preventDefault();
-              deleteCourse(course._id);
+              void removeCourse();
             }}
           >
             Delete
           </button>
-          {/* On my own (4.10.7) */}
           {onToggleEnrollment && (
             <button
               type="button"

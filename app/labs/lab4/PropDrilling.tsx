@@ -40,7 +40,6 @@ function Child({
   );
 }
 
-// On my own
 function MyForwarder({
   count,
   setCount,
@@ -57,7 +56,6 @@ function MyForwarder({
   );
 }
 
-// With AI
 function Middle({
   count,
   setCount,

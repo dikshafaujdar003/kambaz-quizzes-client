@@ -7,9 +7,7 @@ export default function ArrayIndexAndLength() {
       <h4>Array index and length</h4>
       length1 = {length1} <br />
       index1 = {index1} <br />
-      {/* With AI */}
       indexOf1 = {numberArray1.indexOf(1)} <br />
-      {/* On my own */}
       indexOf(9) = {numberArray1.indexOf(9)}
       <hr />
     </div>

@@ -33,13 +33,11 @@ export default function DestructingImports() {
             <td>Matematica.divide(8, 2) = {Matematica.divide(8, 2)}</td>
             <td>divide(8, 2) = {divide(8, 2)}</td>
           </tr>
-          {/* On my own */}
           <tr>
             <td>Math.add(10, 20) = {Math.add(10, 20)}</td>
             <td>Matematica.add(10, 20) = {Matematica.add(10, 20)}</td>
             <td>add(10, 20) = {add(10, 20)}</td>
           </tr>
-          {/* With AI */}
           <tr>
             <td>Math.remainder(10, 3) = {Math.remainder(10, 3)}</td>
             <td>Matematica.remainder(10, 3) = {Matematica.remainder(10, 3)}</td>

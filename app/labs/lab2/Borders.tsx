@@ -11,7 +11,6 @@ export default function Borders() {
       <p id="wd-ai-border" className="wd-border-fat wd-border-dashed wd-border-yellow">
         Dashed fat yellow border
       </p>
-      {/* On my own 2.1.9 */}
       <p id="wd-your-border" className="wd-border-fat wd-border-dashed wd-border-yellow">
         This is my own fat, dashed, yellow border, using the same border
         classes as the example above it.

@@ -10,7 +10,6 @@ export function multiply(a: number, b: number): number {
 export function divide(a: number, b: number): number {
   return a / b;
 }
-// With AI
 export function remainder(a: number, b: number): number {
   return a % b;
 }

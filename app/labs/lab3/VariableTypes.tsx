@@ -6,10 +6,8 @@ export default function VariableTypes() {
   let isNumber = typeof numberVariable;
   let isString = typeof stringVariable;
   let isBoolean = typeof booleanVariable;
-  // On my own
   let courseCode = "CS5610";
   let creditHours = 4;
-  // With AI
   let sampleCount = 42;
   let sampleLabel = "Lab 3";
   return (
@@ -22,10 +20,8 @@ export default function VariableTypes() {
       isNumber = {isNumber}                       <br />
       isString = {isString}                       <br />
       isBoolean = {isBoolean}                     <br />
-      {/* On my own */}
       courseCode = {courseCode}, typeof courseCode = {typeof courseCode}    <br />
       creditHours = {creditHours}, typeof creditHours = {typeof creditHours} <br />
-      {/* With AI */}
       sampleCount = {sampleCount}, typeof sampleCount = {typeof sampleCount} <br />
       sampleLabel = {sampleLabel}, typeof sampleLabel = {typeof sampleLabel}
       <hr />

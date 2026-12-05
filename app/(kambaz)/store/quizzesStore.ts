@@ -1,10 +1,7 @@
 "use client";
 
-// OWNER: Person A
-// Same pattern as assignmentsStore. In A5/A6 the bodies of these functions become
-// API calls, but the screens that use them stay the same.
 import { create } from "zustand";
-import quizzesJson from "../database/quizzes.json";
+import { apiRequest } from "../api";
 
 export type QuizType = "Graded Quiz" | "Practice Quiz" | "Graded Survey" | "Ungraded Survey";
 export type AssignmentGroup = "Quizzes" | "Exams" | "Assignments" | "Project";
@@ -17,7 +14,7 @@ export type Quiz = {
   quizType: QuizType;
   assignmentGroup: AssignmentGroup;
   shuffleAnswers: boolean;
-  timeLimit: number; // minutes
+  timeLimit: number;
   multipleAttempts: boolean;
   howManyAttempts: number;
   showCorrectAnswers: string;
@@ -25,13 +22,13 @@ export type Quiz = {
   oneQuestionAtATime: boolean;
   webcamRequired: boolean;
   lockQuestionsAfterAnswering: boolean;
-  dueDate: string; // "YYYY-MM-DDTHH:mm" (what <input type="datetime-local"> uses)
+  dueDate: string;
   availableDate: string;
   untilDate: string;
   published: boolean;
+  requiresAccessCode?: boolean;
 };
 
-// Defaults come straight from the requirements doc.
 export const newQuiz = (course: string): Quiz => ({
   _id: crypto.randomUUID(),
   course,
@@ -43,7 +40,7 @@ export const newQuiz = (course: string): Quiz => ({
   timeLimit: 20,
   multipleAttempts: false,
   howManyAttempts: 1,
-  showCorrectAnswers: "Immediately",
+  showCorrectAnswers: "After due date",
   accessCode: "",
   oneQuestionAtATime: true,
   webcamRequired: false,
@@ -56,27 +53,47 @@ export const newQuiz = (course: string): Quiz => ({
 
 type QuizzesStore = {
   quizzes: Quiz[];
-  addQuiz: (quiz: Quiz) => void;
-  updateQuiz: (quiz: Quiz) => void;
-  deleteQuiz: (quizId: string) => void;
-  togglePublish: (quizId: string) => void;
+  loadQuizzes: (quizzes: Quiz[]) => void;
+  addQuiz: (quiz: Quiz) => Promise<Quiz>;
+  updateQuiz: (quiz: Quiz) => Promise<Quiz>;
+  deleteQuiz: (quizId: string) => Promise<void>;
+  togglePublish: (quizId: string) => Promise<void>;
   findQuiz: (quizId: string) => Quiz | undefined;
 };
 
 export const useQuizzesStore = create<QuizzesStore>((set, get) => ({
-  quizzes: quizzesJson as Quiz[],
-  addQuiz: (quiz) => set((state) => ({ quizzes: [...state.quizzes, quiz] })),
-  updateQuiz: (quiz) =>
+  quizzes: [],
+  loadQuizzes: (quizzes) => set({ quizzes }),
+  addQuiz: async (quiz) => {
+    const saved = await apiRequest<Quiz>(`/api/courses/${quiz.course}/quizzes`, {
+      method: "POST",
+      body: JSON.stringify(quiz),
+    });
+    set((state) => ({ quizzes: [...state.quizzes, saved] }));
+    return saved;
+  },
+  updateQuiz: async (quiz) => {
+    const saved = await apiRequest<Quiz>(`/api/quizzes/${quiz._id}`, {
+      method: "PUT",
+      body: JSON.stringify(quiz),
+    });
     set((state) => ({
-      quizzes: state.quizzes.map((q) => (q._id === quiz._id ? quiz : q)),
-    })),
-  deleteQuiz: (quizId) =>
-    set((state) => ({ quizzes: state.quizzes.filter((q) => q._id !== quizId) })),
-  togglePublish: (quizId) =>
-    set((state) => ({
-      quizzes: state.quizzes.map((q) =>
-        q._id === quizId ? { ...q, published: !q.published } : q,
+      quizzes: state.quizzes.map((current) =>
+        current._id === saved._id ? saved : current,
       ),
-    })),
+    }));
+    return saved;
+  },
+  deleteQuiz: async (quizId) => {
+    await apiRequest<void>(`/api/quizzes/${quizId}`, { method: "DELETE" });
+    set((state) => ({
+      quizzes: state.quizzes.filter((quiz) => quiz._id !== quizId),
+    }));
+  },
+  togglePublish: async (quizId) => {
+    const quiz = get().quizzes.find((entry) => entry._id === quizId);
+    if (!quiz) throw new Error("Quiz not found.");
+    await get().updateQuiz({ ...quiz, published: !quiz.published });
+  },
   findQuiz: (quizId) => get().quizzes.find((q) => q._id === quizId),
 }));

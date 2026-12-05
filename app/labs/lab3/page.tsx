@@ -75,17 +75,13 @@ export default function Lab3() {
       <ClientComponentDemo />
       <ServerComponentDemo />
       <Add a={3} b={4} />
-      {/* On my own */}
       <Add a={10} b={20} />
-      {/* With AI */}
       <Add a={7} b={8} />
       <h4>Square of 4</h4>
       <Square>4</Square>
-      {/* On my own */}
       <p>
         Square of 9 = <Square>9</Square>
       </p>
-      {/* With AI */}
       <p>
         Square of 5 = <Square>5</Square>
       </p>
@@ -94,10 +90,8 @@ export default function Lab3() {
         Lorem ipsum dolor sit amet, consectetur adipisicing elit.
       </Highlight>
       <br />
-      {/* On my own */}
       <Highlight>JavaScript turns static pages into data-driven screens.</Highlight>
       <br />
-      {/* With AI */}
       <Highlight>Children can be any JSX</Highlight>
       <PathParameters />
       <TodoList />

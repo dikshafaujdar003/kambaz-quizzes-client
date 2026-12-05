@@ -1,8 +1,6 @@
 import TodoItem from "./TodoItem";
-// todos.json: "Finish A3" is my own fourth todo; "Email the TA" was added with AI
 import todos from "./todos.json";
 export default function TodoList() {
-  // On my own
   console.log(todos);
   return (
     <>

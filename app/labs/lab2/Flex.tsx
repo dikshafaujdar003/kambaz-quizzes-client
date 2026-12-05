@@ -20,7 +20,6 @@ export default function Flex() {
           Grows
         </div>
       </div>
-      {/* On my own 2.1.19 */}
       <div id="wd-your-flex" className="wd-flex-row-container">
         <div className="wd-bg-color-red wd-fg-color-white wd-width-75px">Fixed</div>
       <div className="wd-bg-color-yellow wd-flex-grow-1">Grows, my own row</div>

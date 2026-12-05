@@ -16,8 +16,8 @@ export default function Dashboard() {
   const addCourse = useCoursesStore((state) => state.addCourse);
   const updateCourse = useCoursesStore((state) => state.updateCourse);
   const [course, setCourse] = useState<Course>(emptyCourse);
+  const [error, setError] = useState("");
   const { currentUser } = useAccountContext();
-  // On my own (4.10.7): enrollments come from the store so Enroll/Unenroll persist
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
   const enroll = useEnrollmentsStore((state) => state.enroll);
   const unenroll = useEnrollmentsStore((state) => state.unenroll);
@@ -34,12 +34,36 @@ export default function Dashboard() {
       : courses;
   const input =
     "mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5";
+  const saveCourse = async (operation: "add" | "update") => {
+    try {
+      if (operation === "add") await addCourse(course);
+      else await updateCourse(course);
+      setError("");
+    } catch (saveError) {
+      setError(
+        saveError instanceof Error ? saveError.message : "Unable to save course.",
+      );
+    }
+  };
+  const toggleEnrollment = async (courseId: string) => {
+    if (!currentUser) return;
+    try {
+      if (isEnrolled(courseId)) await unenroll(currentUser._id, courseId);
+      else await enroll(currentUser._id, courseId);
+      setError("");
+    } catch (enrollmentError) {
+      setError(
+        enrollmentError instanceof Error
+          ? enrollmentError.message
+          : "Unable to update enrollment.",
+      );
+    }
+  };
 
   return (
     <div id="wd-dashboard">
       <h1 id="wd-dashboard-title" className="flex items-center justify-between">
         Dashboard
-        {/* On my own (4.10.7; the With AI prompt adds this same toggle, so it is not repeated) */}
         {currentUser && (
           <button
             type="button"
@@ -51,6 +75,7 @@ export default function Dashboard() {
           </button>
         )}
       </h1>
+      {error && <p role="alert" className="my-2 text-sm text-red-700">{error}</p>}
       <hr />
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
@@ -58,7 +83,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
           id="wd-add-new-course-click"
-          onClick={() => addCourse(course)}
+          onClick={() => void saveCourse("add")}
         >
           Add
         </button>
@@ -66,7 +91,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
           id="wd-update-course-click"
-          onClick={() => updateCourse(course)}
+          onClick={() => void saveCourse("update")}
         >
           Update
         </button>
@@ -86,7 +111,6 @@ export default function Dashboard() {
         }
         id="wd-course-description"
       />
-      {/* On my own (the With AI prompt adds this same number field, so it is not repeated) */}
       <input
         className={input}
         value={course.number}
@@ -118,10 +142,7 @@ export default function Dashboard() {
             enrolled={isEnrolled(c._id)}
             onToggleEnrollment={
               currentUser
-                ? () =>
-                    isEnrolled(c._id)
-                      ? unenroll(currentUser._id, c._id)
-                      : enroll(currentUser._id, c._id)
+                ? () => void toggleEnrollment(c._id)
                 : undefined
             }
           />

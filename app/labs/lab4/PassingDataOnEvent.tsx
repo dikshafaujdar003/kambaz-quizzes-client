@@ -28,7 +28,6 @@ export default function PassingDataOnEvent() {
       >
         Pass Data Parameter
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={() => lifeIs("Code is Fun!")}
@@ -37,7 +36,6 @@ export default function PassingDataOnEvent() {
       >
         Pass My String
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={() => lifeIs("Web Development")}

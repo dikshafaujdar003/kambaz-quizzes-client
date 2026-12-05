@@ -15,7 +15,6 @@ export default function HeadingTags() {
       <span id="wd-inline-span">span</span> sits in this sentence without
       starting a new line.
 
-      {/* Practice: h1 through h6 */}
       <h1>h1</h1>
       <h2>h2</h2>
       <h3>h3</h3>

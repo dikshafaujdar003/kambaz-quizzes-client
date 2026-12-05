@@ -17,7 +17,6 @@ export default function Padding() {
       >
         Padded on top only
       </div>
-      {/* On my own 2.1.10 */}
       <div
         id="wd-your-padded"
         className="wd-padding-fat wd-border-fat wd-border-blue wd-border-solid wd-bg-color-green wd-fg-color-white"

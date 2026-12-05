@@ -1,12 +1,17 @@
 "use client";
 
-// OWNER: Person A — Quiz Details screen (/courses/[cid]/quizzes/[qid])
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FaPencilAlt } from "react-icons/fa";
 import { useQuizzesStore } from "../../../../store/quizzesStore";
-import { quizPoints, useQuestionsStore } from "../../../../store/questionsStore";
-import { formatDate, useIsFaculty } from "../utils";
+import {
+  quizPoints,
+  quizQuestionCount,
+  useQuestionsStore,
+} from "../../../../store/questionsStore";
+import { useQuizAttemptsStore } from "../../../../store/quizAttemptsStore";
+import { availability, formatDate, useIsFaculty } from "../utils";
+import { useAccountContext } from "../../../../account/AccountContext";
 
 const yesNo = (b: boolean) => (b ? "Yes" : "No");
 
@@ -17,23 +22,67 @@ export default function QuizDetails() {
   const isFaculty = useIsFaculty();
   const quiz = useQuizzesStore((s) => s.quizzes.find((q) => q._id === quizId));
   const questions = useQuestionsStore((s) => s.questions);
+  const { currentUser } = useAccountContext();
+  const attempts = useQuizAttemptsStore((s) => s.attempts);
+  const userAttempts = attempts.filter(
+    (attempt) => attempt.quizId === quizId && attempt.userId === currentUser?._id,
+  );
+  const maxAttempts = quiz?.multipleAttempts ? quiz.howManyAttempts : 1;
+  const lastAttempt = userAttempts.at(-1);
+  const isAvailable = quiz ? availability(quiz) === "Available" : false;
   const base = `/courses/${courseId}/quizzes/${quizId}`;
 
   if (!quiz) return <p>Quiz not found.</p>;
 
-  // Students only get a Start button (Person B builds the taking screen).
   if (!isFaculty) {
     return (
       <div id="wd-quiz-details">
         <h2 className="mb-3 text-2xl font-semibold">{quiz.title}</h2>
         <p className="mb-4 text-neutral-600">{quiz.description}</p>
-        <Link
-          href={`${base}/preview`}
-          id="wd-start-quiz"
-          className="rounded bg-red-600 px-4 py-2 text-sm font-medium text-white no-underline"
-        >
-          Start Quiz
-        </Link>
+        <dl className="mb-5 grid max-w-xl grid-cols-[10rem_1fr] gap-y-2">
+          <dt className="font-medium">Due</dt>
+          <dd>{formatDate(quiz.dueDate)}</dd>
+          <dt className="font-medium">Available until</dt>
+          <dd>{formatDate(quiz.untilDate)}</dd>
+          <dt className="font-medium">Time limit</dt>
+          <dd>{quiz.timeLimit} minutes</dd>
+          <dt className="font-medium">Attempts</dt>
+          <dd>
+            {userAttempts.length} of {maxAttempts}
+          </dd>
+          <dt className="font-medium">Questions</dt>
+          <dd>{quizQuestionCount(questions, quizId)}</dd>
+          <dt className="font-medium">Points</dt>
+          <dd>{quizPoints(questions, quizId)}</dd>
+        </dl>
+        {lastAttempt && (
+          <p className="mb-4 rounded bg-neutral-100 p-3">
+            Last score: <b>{lastAttempt.score} / {lastAttempt.pointsPossible}</b>
+          </p>
+        )}
+        {lastAttempt && (
+          <Link
+            href={`${base}/take`}
+            className="mr-2 inline-flex rounded border border-neutral-300 px-4 py-2 text-sm no-underline"
+          >
+            View Last Attempt
+          </Link>
+        )}
+        {userAttempts.length < maxAttempts && isAvailable ? (
+          <Link
+            href={`${base}/take?new=1`}
+            id="wd-start-quiz"
+            className="inline-flex rounded bg-red-600 px-4 py-2 text-sm font-medium text-white no-underline"
+          >
+            {lastAttempt ? "Start Another Attempt" : "Start Quiz"}
+          </Link>
+        ) : (
+          <p className="mt-2 text-sm text-neutral-600">
+            {userAttempts.length >= maxAttempts
+              ? "You have used all available attempts."
+              : availability(quiz)}
+          </p>
+        )}
       </div>
     );
   }

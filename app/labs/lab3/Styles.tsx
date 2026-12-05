@@ -11,13 +11,11 @@ export default function Styles() {
     ...colorBlack,
     ...padding10px,
   };
-  // On my own
   const bgGreen = {
     backgroundColor: "lightgreen",
     ...colorBlack,
     ...padding10px,
   };
-  // With AI
   const bgGray = { backgroundColor: "lightgray", ...colorBlack, ...padding10px };
   return (
     <div id="wd-styles">
@@ -33,9 +31,7 @@ export default function Styles() {
       </div>
       <div style={bgRed}>Red background</div>
       <div style={bgBlue}>Blue background</div>
-      {/* On my own */}
       <div style={bgGreen}>Green background</div>
-      {/* With AI */}
       <div style={bgGray}>Gray background</div>
       <hr />
     </div>

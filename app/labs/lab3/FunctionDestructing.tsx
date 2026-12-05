@@ -3,11 +3,9 @@ export default function FunctionDestructing() {
   const sum = add(1, 2);
   const subtract = ({ a, b }: { a: number; b: number }) => a - b;
   const difference = subtract({ a: 4, b: 2 });
-  // On my own
   const multiply = ({ a, b }: { a: number; b: number }) => a * b;
   const product = multiply({ a: 3, b: 5 });
   const greet = (name = "Ada") => `Hello ${name}`;
-  // With AI
   const divide = ({ a, b }: { a: number; b: number }) => a / b;
   const quotient = divide({ a: 10, b: 2 });
   return (
@@ -19,10 +17,8 @@ export default function FunctionDestructing() {
       const difference = subtract(&#123; a: 4, b: 2 &#125;); <br />
       sum = {sum}                     <br />
       difference = {difference}       <br />
-      {/* On my own */}
       product = {product}             <br />
       greet() = {greet()}             <br />
-      {/* With AI */}
       quotient = {quotient}
       <hr />
     </div>

@@ -8,7 +8,6 @@ import {
   type Assignment,
 } from "../../../../store/assignmentsStore";
 
-// On my own (4.10.6): "new" creates an assignment, any other id edits that one
 export default function AssignmentEditor() {
   const { cid: cidParam, aid: aidParam } = useParams();
   const cid = String(cidParam);
@@ -44,7 +43,6 @@ export default function AssignmentEditor() {
           onChange={(e) => setAssignment({ ...assignment, title: e.target.value })}
           className={input}
         />
-        {/* With AI */}
         <p id="wd-assignment-id" className="mt-1 text-sm text-neutral-600">
           Assignment id: {aid}
         </p>

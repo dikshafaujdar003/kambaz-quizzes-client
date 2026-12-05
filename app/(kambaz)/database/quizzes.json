@@ -15,9 +15,9 @@
     "oneQuestionAtATime": true,
     "webcamRequired": false,
     "lockQuestionsAfterAnswering": false,
-    "dueDate": "2026-11-20T23:59",
+    "dueDate": "2026-12-04T23:59",
     "availableDate": "2026-11-01T00:00",
-    "untilDate": "2026-11-20T23:59",
+    "untilDate": "2026-12-04T23:59",
     "published": true
   },
   {

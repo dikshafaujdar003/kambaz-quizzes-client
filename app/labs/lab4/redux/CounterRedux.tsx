@@ -24,7 +24,6 @@ export default function CounterRedux() {
       >
         Down
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={() => dispatch(reset())}
@@ -33,7 +32,6 @@ export default function CounterRedux() {
       >
         Reset
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={() => dispatch(reset())}

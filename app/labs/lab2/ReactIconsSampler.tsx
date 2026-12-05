@@ -21,7 +21,6 @@ export default function ReactIconsSampler() {
         <FaRegClock />
         <MdLibraryBooks className="text-blue-600" />
         <HiAcademicCap className="text-4xl text-blue-600" />
-        {/* On my own 2.2 */}
         <IoRocketOutline className="text-2xl text-green-600" />
         <BsFillPatchCheckFill className="text-2xl text-pink-600" />
       </div>

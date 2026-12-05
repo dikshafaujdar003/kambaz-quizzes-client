@@ -2,9 +2,7 @@ import "./Classes.css";
 export default function Classes() {
   const color = "blue";
   const dangerous = true;
-  // On my own
   const calm = true;
-  // With AI
   const shade = "green";
   return (
     <div id="wd-classes">
@@ -26,14 +24,12 @@ export default function Classes() {
       >
         Dangerous background
       </div>
-      {/* On my own */}
       <div
         id="wd-my-class-box"
         className={`${calm ? "wd-bg-green" : "wd-bg-yellow"} wd-fg-black wd-padding-10px`}
       >
         {calm ? "Calm green background" : "Calm yellow background"}
       </div>
-      {/* With AI */}
       <div className={`wd-bg-${shade} wd-fg-black wd-padding-10px`}>
         Dynamic Green background
       </div>

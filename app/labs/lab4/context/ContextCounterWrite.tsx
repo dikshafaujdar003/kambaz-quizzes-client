@@ -21,7 +21,6 @@ export default function ContextCounterWrite() {
       >
         Down
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={() => setCount(7)}
@@ -30,7 +29,6 @@ export default function ContextCounterWrite() {
       >
         Reset
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={() => setCount(7)}

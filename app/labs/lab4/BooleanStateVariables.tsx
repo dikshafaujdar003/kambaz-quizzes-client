@@ -4,9 +4,7 @@ import { useState } from "react";
 
 export default function BooleanStateVariables() {
   const [done, setDone] = useState(true);
-  // On my own
   const [urgent, setUrgent] = useState(false);
-  // With AI
   const [saved, setSaved] = useState(false);
   return (
     <div id="wd-boolean-state-variables">
@@ -22,7 +20,6 @@ export default function BooleanStateVariables() {
         Done
       </label>
       {done && <div className="mt-2 rounded bg-yellow-100 p-2">Yay! Done</div>}
-      {/* On my own */}
       <label className="mt-2 flex items-center gap-2">
         <input
           type="checkbox"
@@ -35,7 +32,6 @@ export default function BooleanStateVariables() {
       {urgent && (
         <div className="mt-2 rounded bg-red-100 p-2">Do this one first!</div>
       )}
-      {/* With AI */}
       <label className="mt-2 flex items-center gap-2">
         <input
           type="checkbox"

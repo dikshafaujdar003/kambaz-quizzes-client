@@ -18,7 +18,6 @@ export default function Positions() {
           >
             Nudged
           </div>
-          {/* On my own 2.1.13 */}
           <div
             id="wd-your-relative"
             className="wd-your-pos-relative-nudge wd-bg-color-red wd-fg-color-white wd-dimension-square"
@@ -45,7 +44,6 @@ export default function Positions() {
           >
             Bottom right
           </div>
-          {/* On my own 2.1.14 */}
           <div
             id="wd-your-absolute"
             className="wd-your-pos-absolute-bl wd-bg-color-red wd-fg-color-white wd-dimension-square"
@@ -66,7 +64,6 @@ export default function Positions() {
         <div id="wd-ai-fixed" className="wd-ai-pos-fixed wd-fg-color-white wd-bg-color-green">
           AI fixed
         </div>
-        {/* On my own 2.1.15 */}
         <div id="wd-your-fixed" className="wd-your-pos-fixed wd-bg-color-red wd-fg-color-white">
           My badge
         </div>

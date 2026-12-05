@@ -29,7 +29,6 @@ export default function GridLayout() {
           <h3>Two thirds</h3>
         </div>
       </div>
-      {/* On my own 2.1.18 */}
       <div id="wd-your-grid" className="wd-grid-row">
        <div className="wd-grid-col-two-thirds-page wd-bg-color-red wd-fg-color-white">
            <h3>Two thirds, on my own</h3>

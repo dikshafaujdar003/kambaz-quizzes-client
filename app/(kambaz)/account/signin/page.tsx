@@ -3,32 +3,38 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import * as db from "../../database";
-import { useAccountContext } from "../AccountContext";
+import { apiRequest } from "../../api";
+import { useAccountContext, type User } from "../AccountContext";
 
 export default function Signin() {
   const [credentials, setCredentials] = useState({
     username: "",
     password: "",
   });
+  const [error, setError] = useState("");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
-  const signin = () => {
-    const user = db.users.find(
-      (u) =>
-        u.username === credentials.username &&
-        u.password === credentials.password,
-    );
-    if (!user) return;
-    setCurrentUser(user);
-    router.push("/dashboard");
+  const signin = async () => {
+    try {
+      const user = await apiRequest<Omit<User, "password">>("/api/auth/signin", {
+        method: "POST",
+        body: JSON.stringify(credentials),
+      });
+      setCurrentUser({ ...user, password: "" });
+      router.push("/dashboard");
+    } catch (saveError) {
+      setError(
+        saveError instanceof Error ? saveError.message : "Unable to sign in.",
+      );
+    }
   };
 
   const input = "mb-2 w-full rounded border border-neutral-300 px-3 py-2";
   return (
     <div id="wd-signin-screen" className="max-w-sm">
       <h1 className="mb-3 text-2xl font-semibold">Sign in</h1>
+      {error && <p role="alert" className="mb-2 text-sm text-red-700">{error}</p>}
       <input
         placeholder="username"
         id="wd-username"

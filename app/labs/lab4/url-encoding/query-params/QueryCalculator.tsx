@@ -6,7 +6,6 @@ export default function QueryCalculator() {
   const searchParams = useSearchParams();
   const aRaw = searchParams.get("a") || "0";
   const bRaw = searchParams.get("b") || "0";
-  // On my own
   const cRaw = searchParams.get("c") || "0";
   const a = parseFloat(aRaw);
   const b = parseFloat(bRaw);
@@ -22,7 +21,6 @@ export default function QueryCalculator() {
       <p>
         b = <code>{bRaw}</code>
       </p>
-      {/* On my own */}
       <p>
         c = <code>{cRaw}</code>
       </p>

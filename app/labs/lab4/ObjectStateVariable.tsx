@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 export default function ObjectStateVariable() {
-  // On my own: city
   const [person, setPerson] = useState({ name: "Peter", age: 24, city: "Boston" });
   return (
     <div id="wd-object-state-variables">
@@ -24,7 +23,6 @@ export default function ObjectStateVariable() {
         }
         id="wd-person-age"
       />
-      {/* On my own (the With AI prompt asks for this same city field, so it is not repeated) */}
       <input
         className="block w-full max-w-sm rounded border border-neutral-300 px-3 py-1.5"
         value={person.city}

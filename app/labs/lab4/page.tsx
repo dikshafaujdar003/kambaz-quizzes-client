@@ -26,11 +26,9 @@ export default function Lab4() {
   const sayHello = (message: string) => {
     alert(message);
   };
-  // On my own
   const sayMyName = () => {
     alert("Diksha Faujdar");
   };
-  // With AI
   const sampleFromParent = () => {
     alert("Sample from parent");
   };

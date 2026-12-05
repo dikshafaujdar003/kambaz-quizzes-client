@@ -29,7 +29,6 @@ export function TodosProvider({ children }: { children: ReactNode }) {
     setTodos(todos.map((t) => (t.id === todo.id ? todo : t)));
   const deleteTodo = (id: string) =>
     setTodos(todos.filter((t) => t.id !== id));
-  // This file is .ts, so the provider is built with createElement instead of JSX.
   return createElement(
     TodosContext.Provider,
     { value: { todos, addTodo, updateTodo, deleteTodo } },

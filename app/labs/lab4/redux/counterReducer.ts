@@ -10,7 +10,6 @@ const counterSlice = createSlice({
     down: (state) => {
       state.count -= 1;
     },
-    // On my own
     reset: (state) => {
       state.count = 7;
     },

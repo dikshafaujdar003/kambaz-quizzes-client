@@ -13,7 +13,6 @@ type TodoStore = {
   addTodo: (todo: Todo) => void;
   deleteTodo: (id: string) => void;
   updateTodo: (todo: Todo) => void;
-  // On my own (the With AI prompt asks for this same function, so it is not repeated)
   toggleDone: (id: string) => void;
 };
 

@@ -31,7 +31,6 @@ export default function Lab2() {
         element. Although it&apos;s very convenient it is considered bad
         practice and you should avoid using the style attribute
       </p>
-      {/* On my own 2.1.1 */}
       <p style={{ backgroundColor: "green", color: "yellow" }}>
         This is my own paragraph using the style attribute directly, with a
         green background and yellow text, just to show I can set it inline.
@@ -48,7 +47,6 @@ export default function Lab2() {
           Here&apos;s another paragraph using a different ID and a
           different look and feel
         </p>
-        {/* On my own 2.1.3 */}
         <p id="wd-id-selector-3">
           This is my own third paragraph.
         </p>
@@ -63,7 +61,6 @@ export default function Lab2() {
         <h4 className="wd-class-selector">
           This heading has same style as paragraph above
         </h4>
-        {/* On my own 2.1.4 */}
         <p className="wd-your-class">
           This paragraph and the heading right below it both share a class
           that I made myself, so even though one is a paragraph and the
@@ -100,7 +97,6 @@ export default function Lab2() {
                 just styled with a different rule
               </span>
               <br />
-              {/* On my own 2.1.5 */}
               <span className="wd-your-selector-5">
                 This is my own span, added here so I could write a new
                 descendant selector rule of my own, in addition to the
@@ -111,11 +107,9 @@ export default function Lab2() {
         </div>
       </div>
 
-      {/* 2.1.6 - tag vs class vs id specificity, id rule should win */}
       <p id="wd-ai-cascade" className="wd-ai-cascade">
         The id rule wins this three-way conflict between tag, class, and id.
       </p>
-      {/* On my own 2.1.6 */}
       <p id="wd-your-cascade" className="wd-your-cascade">
         I made my own version of this three way conflict too, between a tag
         rule, a class rule, and an id rule, and the id rule wins here as

@@ -6,11 +6,9 @@ export default function TemplateLiterals() {
   const greeting1 = `Welcome home ${username}`;
   const loggedIn = false;
   const greeting2 = `Logged in: ${loggedIn ? "Yes" : "No"}`;
-  // On my own
   const myName = "Diksha";
   const enrolled = true;
   const myGreeting = `${myName} is ${enrolled ? "enrolled in" : "not enrolled in"} CS5610`;
-  // With AI
   const published = true;
   const courseStatus = `RS101 published: ${published ? "Yes" : "No"}`;
   return (
@@ -20,9 +18,7 @@ export default function TemplateLiterals() {
       result2 = {result2}     <br />
       greeting1 = {greeting1} <br />
       greeting2 = {greeting2} <br />
-      {/* With AI */}
       courseStatus = {courseStatus} <br />
-      {/* On my own */}
       myGreeting = {myGreeting}
       <hr />
     </div>

@@ -3,8 +3,8 @@ export default function TypeAnnotations() {
   const credits: number = 4;
   const isOnline: boolean = false;
   const topics: string[] = ["HTML", "CSS", "JavaScript"];
-  const section = "CS5610"; // inferred as string
-  const seats = 40; // inferred as number
+  const section = "CS5610";
+  const seats = 40;
   return (
     <div id="wd-type-annotations">
       <h4>Type Annotations</h4>

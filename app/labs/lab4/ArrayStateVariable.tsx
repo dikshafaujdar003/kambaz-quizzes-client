@@ -21,7 +21,6 @@ export default function ArrayStateVariable() {
       >
         Add Element
       </button>
-      {/* On my own */}
       <button
         type="button"
         onClick={() => setArray([1, 2, 3, 4, 5])}
@@ -30,7 +29,6 @@ export default function ArrayStateVariable() {
       >
         Clear
       </button>
-      {/* With AI */}
       <button
         type="button"
         onClick={() => setArray([1, 2, 3, 4, 5])}

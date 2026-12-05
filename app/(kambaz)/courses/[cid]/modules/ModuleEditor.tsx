@@ -56,7 +56,6 @@ export default function ModuleEditor() {
               <button
                 type="button"
                 onClick={() => {
-                  // With AI: skip empty names
                   if (moduleName.trim()) {
                     addModule({ name: moduleName, course: String(cid) });
                   }
