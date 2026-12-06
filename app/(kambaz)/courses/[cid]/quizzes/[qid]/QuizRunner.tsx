@@ -9,7 +9,7 @@ import {
   useQuestionsStore,
   type Question,
 } from "../../../../store/questionsStore";
-import { RichTextView } from "../RichText";
+import { RichTextView, isBlankRichText } from "../RichText";
 import {
   type AttemptQuestionResult,
   useQuizAttemptsStore,
@@ -22,7 +22,7 @@ type Mode = "preview" | "take";
 type Result = Pick<
   QuizAttempt,
   "answers" | "score" | "pointsPossible" | "questionResults"
->;
+> & { submittedAt?: string };
 
 function isCorrect(question: Question, answer: string | undefined) {
   if (question.type === "MULTIPLE_CHOICE") {
@@ -205,7 +205,7 @@ export default function QuizRunner({ mode }: { mode: Mode }) {
     return (
       <div className="rounded border border-neutral-300 p-4">
         <p>This quiz does not have any questions yet.</p>
-        {isFaculty && <Link href={`${base}/edit`}>Edit quiz questions</Link>}
+        {isFaculty && <Link href={`${base}/edit?tab=questions`}>Edit quiz questions</Link>}
       </div>
     );
   }
@@ -370,13 +370,18 @@ export default function QuizRunner({ mode }: { mode: Mode }) {
         <p className="mb-5 rounded bg-neutral-100 p-3 text-lg">
           Score: <b>{savedResult.score} / {savedResult.pointsPossible}</b>
         </p>
+        {savedResult.submittedAt && (
+          <p id="wd-quiz-submitted-at" className="mb-5 text-sm text-neutral-600">
+            Submitted {new Date(savedResult.submittedAt).toLocaleString()}
+          </p>
+        )}
         {reviewQuestions.map((question, index) => renderQuestion(question, index, true))}
         <div className="flex flex-wrap gap-2">
           <Link href={base} className="rounded border px-4 py-2 text-sm no-underline">
             Back to quiz
           </Link>
           {mode === "preview" && (
-            <Link href={`${base}/edit`} className="rounded bg-red-600 px-4 py-2 text-sm text-white no-underline">
+            <Link href={`${base}/edit?tab=questions`} className="rounded bg-red-600 px-4 py-2 text-sm text-white no-underline">
               Edit Quiz
             </Link>
           )}
@@ -409,7 +414,7 @@ export default function QuizRunner({ mode }: { mode: Mode }) {
       )}
       {mode === "preview" && !started && (
         <Link
-          href={`${base}/edit`}
+          href={`${base}/edit?tab=questions`}
           className="mb-4 inline-flex rounded border border-neutral-300 px-4 py-2 text-sm no-underline"
         >
           Edit Quiz
@@ -417,7 +422,11 @@ export default function QuizRunner({ mode }: { mode: Mode }) {
       )}
       {!started && (
         <div className="my-4 rounded border border-neutral-300 p-4">
-          <p className="mb-3">{quiz.description || "Review the instructions before starting."}</p>
+          {isBlankRichText(quiz.description) ? (
+            <p className="mb-3">Review the instructions before starting.</p>
+          ) : (
+            <RichTextView html={quiz.description} className="mb-3" />
+          )}
           <p className="mb-3 text-sm text-neutral-600">
             {questions.length} questions · {currentPoints} points ·{" "}
             {quiz.timeLimit > 0 ? `${quiz.timeLimit} minutes` : "No time limit"}

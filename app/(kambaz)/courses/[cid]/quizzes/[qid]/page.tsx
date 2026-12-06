@@ -11,6 +11,7 @@ import {
 } from "../../../../store/questionsStore";
 import { useQuizAttemptsStore } from "../../../../store/quizAttemptsStore";
 import { availability, formatDate, useIsFaculty } from "../utils";
+import { RichTextView } from "../RichText";
 import { useAccountContext } from "../../../../account/AccountContext";
 
 const yesNo = (b: boolean) => (b ? "Yes" : "No");
@@ -38,7 +39,7 @@ export default function QuizDetails() {
     return (
       <div id="wd-quiz-details">
         <h2 className="mb-3 text-2xl font-semibold">{quiz.title}</h2>
-        <p className="mb-4 text-neutral-600">{quiz.description}</p>
+        <RichTextView html={quiz.description} className="mb-4 text-neutral-600" />
         <dl className="mb-5 grid max-w-xl grid-cols-[10rem_1fr] gap-y-2">
           <dt className="font-medium">Due</dt>
           <dd>{formatDate(quiz.dueDate)}</dd>
