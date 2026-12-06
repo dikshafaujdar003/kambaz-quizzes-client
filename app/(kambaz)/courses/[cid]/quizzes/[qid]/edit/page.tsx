@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { FaBan, FaCheckCircle } from "react-icons/fa";
 import {
   useQuizzesStore,
@@ -11,6 +11,7 @@ import {
 } from "../../../../../store/quizzesStore";
 import { quizPoints, useQuestionsStore } from "../../../../../store/questionsStore";
 import QuestionsEditor from "./QuestionsEditor";
+import { RichTextEditor } from "../../RichText";
 
 export default function QuizEditor() {
   const { cid, qid } = useParams();
@@ -20,7 +21,10 @@ export default function QuizEditor() {
   const existing = useQuizzesStore((s) => s.findQuiz(quizId));
   const updateQuiz = useQuizzesStore((s) => s.updateQuiz);
   const questions = useQuestionsStore((s) => s.questions);
-  const [tab, setTab] = useState<"details" | "questions">("details");
+  const searchParams = useSearchParams();
+  const [tab, setTab] = useState<"details" | "questions">(
+    searchParams.get("tab") === "questions" ? "questions" : "details",
+  );
   const [quiz, setQuiz] = useState<Quiz | undefined>(existing);
   const [error, setError] = useState("");
 
@@ -137,10 +141,10 @@ export default function QuizEditor() {
         <div className="flex flex-col gap-4">
           <input id="wd-quiz-title" className={input} value={quiz.title} onChange={(e) => set("title", e.target.value)} />
 
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             Quiz Instructions:
-            <textarea id="wd-quiz-description" rows={5} className={input} value={quiz.description} onChange={(e) => set("description", e.target.value)} />
-          </label>
+            <RichTextEditor id="wd-quiz-description" value={quiz.description} onChange={(value) => set("description", value)} />
+          </div>
 
           <div className="grid grid-cols-[10rem_1fr] items-center gap-3">
             <span className="text-right">Quiz Type</span>
