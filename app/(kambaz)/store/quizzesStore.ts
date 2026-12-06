@@ -40,7 +40,7 @@ export const newQuiz = (course: string): Quiz => ({
   timeLimit: 20,
   multipleAttempts: false,
   howManyAttempts: 1,
-  showCorrectAnswers: "After due date",
+  showCorrectAnswers: "Immediately",
   accessCode: "",
   oneQuestionAtATime: true,
   webcamRequired: false,

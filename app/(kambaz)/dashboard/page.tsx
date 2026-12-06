@@ -1,7 +1,7 @@
 "use client";
 
 import "@/app/labs/lab2/tailwind/utilities.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CourseCard from "./CourseCard";
 import {
   emptyCourse,
@@ -10,6 +10,8 @@ import {
 } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
 import { useEnrollmentsStore } from "../store/enrollmentsStore";
+import { apiRequest } from "../api";
+import { useIsFaculty } from "../courses/[cid]/quizzes/utils";
 
 export default function Dashboard() {
   const courses = useCoursesStore((state) => state.courses);
@@ -22,16 +24,33 @@ export default function Dashboard() {
   const enroll = useEnrollmentsStore((state) => state.enroll);
   const unenroll = useEnrollmentsStore((state) => state.unenroll);
   const [showAllCourses, setShowAllCourses] = useState(false);
+  const [allCourses, setAllCourses] = useState<Course[]>([]);
+  const isFaculty = useIsFaculty();
+  useEffect(() => {
+    if (!showAllCourses || !currentUser) return;
+    let active = true;
+    apiRequest<Course[]>("/api/courses")
+      .then((list) => {
+        if (active) setAllCourses(list);
+      })
+      .catch(() => {
+        if (active) setError("Unable to load all courses.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [showAllCourses, currentUser, enrollments]);
   const isEnrolled = (courseId: string) =>
     !!currentUser &&
     enrollments.some(
       (enrollment) =>
         enrollment.user === currentUser._id && enrollment.course === courseId,
     );
-  const visibleCourses =
-    currentUser && !showAllCourses
-      ? courses.filter((c) => isEnrolled(c._id))
-      : courses;
+  const visibleCourses = !currentUser
+    ? courses
+    : showAllCourses
+      ? allCourses
+      : courses.filter((c) => isEnrolled(c._id));
   const input =
     "mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5";
   const saveCourse = async (operation: "add" | "update") => {
@@ -77,6 +96,8 @@ export default function Dashboard() {
       </h1>
       {error && <p role="alert" className="my-2 text-sm text-red-700">{error}</p>}
       <hr />
+      {isFaculty && (
+      <>
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
         <button
@@ -125,6 +146,8 @@ export default function Dashboard() {
         onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
         id="wd-course-start-date"
       />
+      </>
+      )}
       <hr />
       <h2 id="wd-dashboard-published">
         Published Courses ({visibleCourses.length})

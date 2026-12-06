@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { useCoursesStore, type Course } from "../store/coursesStore";
+import { useIsFaculty } from "../courses/[cid]/quizzes/utils";
 
 export default function CourseCard({
   course,
@@ -15,6 +16,7 @@ export default function CourseCard({
   onToggleEnrollment?: () => void;
 }) {
   const deleteCourse = useCoursesStore((state) => state.deleteCourse);
+  const isFaculty = useIsFaculty();
   const [error, setError] = useState("");
   const removeCourse = async () => {
     try {
@@ -58,6 +60,8 @@ export default function CourseCard({
           >
             Go
           </button>
+          {isFaculty && (
+          <>
           <button
             type="button"
             id="wd-edit-course-click"
@@ -80,6 +84,8 @@ export default function CourseCard({
           >
             Delete
           </button>
+          </>
+          )}
           {onToggleEnrollment && (
             <button
               type="button"
